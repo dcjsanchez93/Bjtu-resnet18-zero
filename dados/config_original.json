@@ -1,0 +1,51 @@
+{
+  "semente": 42,
+  "resolucao": 224,
+  "batch": 32,
+  "epocas": 50,
+  "dispositivo": "cuda",
+  "peneiras_mm": [
+    0.075,
+    0.25,
+    0.5,
+    1.0,
+    5.0,
+    10.0,
+    25.0
+  ],
+  "torch": "2.14.1+cu130",
+  "modelos_concluidos": [
+    "resnet18_pre",
+    "cnn_propria",
+    "resnet18_zero"
+  ],
+  "dataset": {
+    "material": "QuartzSand",
+    "seed": 42,
+    "images_per_group": 5,
+    "sieves_mm": [
+      0.075,
+      0.25,
+      0.5,
+      1,
+      5,
+      10,
+      25
+    ],
+    "label_unit": "mass percent",
+    "group_counts": {
+      "train": 338,
+      "val": 73,
+      "test": 73
+    },
+    "image_counts": {
+      "train": 1690,
+      "test": 365,
+      "val": 365
+    },
+    "source": "https://github.com/Yuanen-Pang/BJTU-gradation-photos",
+    "citation": "Pang, Y. E., Li, X., & Chen, Z. Y. (2024). Soils and Foundations, 64(6), 101526. https://doi.org/10.1016/j.sandf.2024.101526",
+    "acknowledgment": "BJTU Gradation Photos, Xu Li research team, Beijing Jiaotong University. See repository README for required attribution and usage conditions.",
+    "note": "Maximum sieve of 25 mm follows repository README; article reports 20 mm. Original images retained without resizing. Labels normalized to 100%."
+  }
+}

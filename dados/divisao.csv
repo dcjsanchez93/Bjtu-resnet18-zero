@@ -1,0 +1,4 @@
+split,imagens,composicoes
+test,365,73
+train,1690,338
+val,365,73
