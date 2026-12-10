@@ -58,16 +58,6 @@ Parâmetros totais: 11,242,950; treináveis: 11,242,950. Os círculos ocultos re
 
 ![matriz confusao](figuras/matriz_confusao.png)
 
-## Dados e metodologia
-
-BJTU QuartzSand: 484 composições e 2.420 imagens (cinco por composição), com divisão por composição: treino 338/1.690, validação 73/365 e teste 73/365. Imagens RGB de 224 × 224 px; semente 42; lote 32; 50 épocas; AdamW; MSE nos cinco passantes internos em escala 0–1. O checkpoint é selecionado pelo menor MSE de validação. O teste é utilizado apenas para avaliação.
-
-As seis frações são convertidas em passantes acumulados via softmax e soma cumulativa. A avaliação de regressão usa 0,25; 0,5; 1; 5; 10 mm, sem os extremos fixos 0% e 100%. O limite superior de 25 mm segue o repositório de dados (o artigo informa 20 mm). A base é um piloto de areia de quartzo, não uma validação em RCD. A divisão por composição não demonstra independência física de séries de misturas.
-
-A análise complementar de classificação deriva a fração de maior massa da curva real e prevista. São excluídos 60 registros (12 composições) com diferença entre as duas maiores frações reais ≤ 0,010001 p.p., considerando a precisão de exportação dos rótulos; permanecem 305 imagens (61 composições). Em empates previstos, `argmax` seleciona a primeira fração da fina para a grossa. Precision, recall e F1 são médias macro das seis classes; a matriz apresenta contagens por imagem, não observações independentes. A classificação não substitui a regressão. As tolerâncias de 2, 5 e 10 p.p. são descritivas, não normativas.
-
-O R² médio é a média do R² por peneira. MAE por composição corresponde ao MAE após média das previsões de cada grupo. MSE da tabela em p.p.²; MSE de treinamento em escala 0–1. Bias = estimado − real. Os tempos foram recuperados da execução original em CUDA; o ZIP original não discrimina o tempo de extração da ResNet pré-treinada, de modo que a comparação não equivale a um benchmark de ponta a ponta. Não há latência original de inferência disponível. O novo código registra a latência média por imagem em lote, sem usá-la como resultado histórico.
-
 ## Referência
 
 Pang, Y. E., Li, X., & Chen, Z. Y. (2024). Recognizing gradations of coarse soils based on big artificial samples and deep learning. *Soils and Foundations*, 64(6), 101526. https://doi.org/10.1016/j.sandf.2024.101526
